@@ -447,6 +447,18 @@
       "removeTooltip": "Remover vídeo",
       "removeConfirm": "Remover o vídeo da aula \"{title}\"?"
     },
+    "captionUpload": {
+      "errorType": "Arquivo precisa ser .srt ou .vtt.",
+      "errorLang": "Idioma inválido.",
+      "errorUpload": "Falha no upload da legenda: {message}",
+      "errorRemove": "Erro ao remover legenda: {message}",
+      "successUpload": "Legenda em {lang} enviada!",
+      "successRemove": "Legenda removida.",
+      "uploading": "Enviando...",
+      "upload": "Subir legenda",
+      "removeTooltip": "Remover legenda",
+      "removeConfirm": "Remover legenda \"{lang}\"?"
+    },
     "plans": {
       "title": "Planos",
       "table": {

@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, Save, ArrowLeft, ChevronDown, ChevronRight, PlayCircle } from "lucide-react";
 import { LessonVideoUpload } from "@/components/admin/lesson-video-upload";
+import { LessonCaptionUpload } from "@/components/admin/lesson-caption-upload";
 
 interface Course {
   id: string;
@@ -280,26 +281,33 @@ export default function CourseEditPage({
                           return (
                             <div
                               key={lesson.id}
-                              className={`flex flex-col gap-2 px-4 py-3 pl-12 sm:flex-row sm:items-center ${
+                              className={`flex flex-col gap-2 px-4 py-3 pl-12 ${
                                 i < moduleLessons.length - 1 ? "border-b border-white/5" : ""
                               }`}
                             >
-                              <div className="flex min-w-0 flex-1 items-center gap-3">
-                                <PlayCircle className={`h-4 w-4 shrink-0 ${hasAnyVideo ? "text-gold" : "text-gray-text/40"}`} />
-                                <div className="min-w-0">
-                                  <div className="text-sm text-white truncate">
-                                    {lesson.sort_order}. {lesson.title}
+                              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                                <div className="flex min-w-0 flex-1 items-center gap-3">
+                                  <PlayCircle className={`h-4 w-4 shrink-0 ${hasAnyVideo ? "text-gold" : "text-gray-text/40"}`} />
+                                  <div className="min-w-0">
+                                    <div className="text-sm text-white truncate">
+                                      {lesson.sort_order}. {lesson.title}
+                                    </div>
                                   </div>
                                 </div>
+                                <div className="sm:ml-auto sm:w-auto">
+                                  <LessonVideoUpload
+                                    lessonId={lesson.id}
+                                    lessonTitle={lesson.title}
+                                    initialBunnyVideoId={lesson.bunny_video_id}
+                                    onUpdated={(newId) => handleVideoUpdated(lesson.id, newId)}
+                                  />
+                                </div>
                               </div>
-                              <div className="sm:ml-auto sm:w-auto">
-                                <LessonVideoUpload
-                                  lessonId={lesson.id}
-                                  lessonTitle={lesson.title}
-                                  initialBunnyVideoId={lesson.bunny_video_id}
-                                  onUpdated={(newId) => handleVideoUpdated(lesson.id, newId)}
-                                />
-                              </div>
+                              {lesson.bunny_video_id && (
+                                <div className="sm:pl-7">
+                                  <LessonCaptionUpload bunnyVideoId={lesson.bunny_video_id} />
+                                </div>
+                              )}
                             </div>
                           );
                         })

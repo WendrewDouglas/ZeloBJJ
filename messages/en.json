@@ -447,6 +447,18 @@
       "removeTooltip": "Remove video",
       "removeConfirm": "Remove the video from lesson \"{title}\"?"
     },
+    "captionUpload": {
+      "errorType": "File must be .srt or .vtt.",
+      "errorLang": "Invalid language.",
+      "errorUpload": "Caption upload failed: {message}",
+      "errorRemove": "Error removing caption: {message}",
+      "successUpload": "{lang} caption uploaded!",
+      "successRemove": "Caption removed.",
+      "uploading": "Uploading...",
+      "upload": "Upload caption",
+      "removeTooltip": "Remove caption",
+      "removeConfirm": "Remove caption \"{lang}\"?"
+    },
     "plans": {
       "title": "Plans",
       "table": {

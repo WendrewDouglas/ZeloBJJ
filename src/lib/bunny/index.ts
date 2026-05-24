@@ -81,3 +81,55 @@ export function assertBunnyConfigured(): void {
     throw new Error("Bunny Stream not configured: missing BUNNY_STREAM_API_KEY or BUNNY_STREAM_LIBRARY_ID");
   }
 }
+
+export type BunnyCaption = {
+  srclang: string;
+  label: string;
+};
+
+export async function listBunnyCaptions(videoId: string): Promise<BunnyCaption[]> {
+  const data = (await getVideo(videoId)) as { captions?: BunnyCaption[] } | null;
+  return Array.isArray(data?.captions) ? data!.captions : [];
+}
+
+export async function uploadBunnyCaption(
+  videoId: string,
+  srclang: string,
+  label: string,
+  fileContent: Buffer | string
+): Promise<void> {
+  const base64 =
+    typeof fileContent === "string"
+      ? Buffer.from(fileContent, "utf-8").toString("base64")
+      : fileContent.toString("base64");
+
+  const res = await fetch(
+    `${BUNNY_VIDEO_API}/library/${BUNNY_LIBRARY_ID}/videos/${videoId}/captions/${encodeURIComponent(srclang)}`,
+    {
+      method: "POST",
+      headers: {
+        AccessKey: BUNNY_API_KEY,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        srclang,
+        label,
+        captionsFile: base64,
+      }),
+    }
+  );
+  if (!res.ok) {
+    throw new Error(`bunny uploadCaption failed: ${res.status} ${await res.text()}`);
+  }
+}
+
+export async function deleteBunnyCaption(videoId: string, srclang: string): Promise<void> {
+  const res = await fetch(
+    `${BUNNY_VIDEO_API}/library/${BUNNY_LIBRARY_ID}/videos/${videoId}/captions/${encodeURIComponent(srclang)}`,
+    { method: "DELETE", headers: { AccessKey: BUNNY_API_KEY } }
+  );
+  if (!res.ok && res.status !== 404) {
+    throw new Error(`bunny deleteCaption failed: ${res.status} ${await res.text()}`);
+  }
+}

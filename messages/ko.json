@@ -447,6 +447,18 @@
       "removeTooltip": "영상 제거",
       "removeConfirm": "수업 \"{title}\" 의 영상을 제거하시겠습니까?"
     },
+    "captionUpload": {
+      "errorType": "파일은 .srt 또는 .vtt 여야 합니다.",
+      "errorLang": "유효하지 않은 언어입니다.",
+      "errorUpload": "자막 업로드 실패: {message}",
+      "errorRemove": "자막 제거 오류: {message}",
+      "successUpload": "{lang} 자막이 업로드되었습니다!",
+      "successRemove": "자막이 제거되었습니다.",
+      "uploading": "업로드 중...",
+      "upload": "자막 업로드",
+      "removeTooltip": "자막 제거",
+      "removeConfirm": "자막 \"{lang}\" 을(를) 제거하시겠습니까?"
+    },
     "plans": {
       "title": "플랜",
       "table": {
