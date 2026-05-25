@@ -11,7 +11,11 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 
 interface Props {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ ref?: string; transaction_id?: string }>;
+  searchParams: Promise<{
+    ref?: string;
+    session_id?: string;
+    transaction_id?: string;
+  }>;
 }
 
 const ACTIVE_STATUSES = new Set(["paid", "active", "trial"]);
@@ -20,16 +24,29 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const { ref, transaction_id: transactionId } = await searchParams;
+  const { ref, session_id: sessionId, transaction_id: transactionId } =
+    await searchParams;
   const t = await getTranslations("thankYou");
   const localeTyped = (await getLocale()) as Locale;
 
   let status: string | null = null;
-  let validIdentifier: { kind: "ref" | "transaction_id"; value: string } | null = null;
+  let validIdentifier: {
+    kind: "ref" | "session_id" | "transaction_id";
+    value: string;
+  } | null = null;
 
-  if (ref && parseReferenceId(ref)) {
+  const supabase = createAdminClient();
+
+  if (sessionId) {
+    validIdentifier = { kind: "session_id", value: sessionId };
+    const { data } = await supabase
+      .from("subscriptions")
+      .select("status")
+      .eq("stripe_session_id", sessionId)
+      .maybeSingle();
+    status = data?.status ?? null;
+  } else if (ref && parseReferenceId(ref)) {
     validIdentifier = { kind: "ref", value: ref };
-    const supabase = createAdminClient();
     const { data } = await supabase
       .from("subscriptions")
       .select("status")
@@ -38,7 +55,6 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
     status = data?.status ?? null;
   } else if (transactionId) {
     validIdentifier = { kind: "transaction_id", value: transactionId };
-    const supabase = createAdminClient();
     const { data } = await supabase
       .from("subscriptions")
       .select("status")
@@ -51,7 +67,6 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
     status = data?.status ?? null;
   }
 
-  // Ja foi pago — manda direto pro dashboard com toast.
   if (status && ACTIVE_STATUSES.has(status)) {
     redirect({ href: "/dashboard?welcome=1", locale: localeTyped });
   }

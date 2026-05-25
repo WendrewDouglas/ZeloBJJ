@@ -12,6 +12,7 @@ const FAILED_STATUSES = new Set(["declined", "canceled", "expired", "suspended",
 
 type Identifier =
   | { kind: "ref"; value: string }
+  | { kind: "session_id"; value: string }
   | { kind: "transaction_id"; value: string };
 
 interface Props {
@@ -22,8 +23,7 @@ interface Props {
 type View = "polling" | "timeout" | "failed";
 
 function buildStatusUrl(identifier: Identifier): string {
-  const param = identifier.kind === "ref" ? "ref" : "transaction_id";
-  return `/api/checkout/status?${param}=${encodeURIComponent(identifier.value)}`;
+  return `/api/checkout/status?${identifier.kind}=${encodeURIComponent(identifier.value)}`;
 }
 
 export function ThankYouPolling({ identifier, initialStatus }: Props) {

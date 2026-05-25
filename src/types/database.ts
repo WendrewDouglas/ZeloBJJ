@@ -43,6 +43,8 @@ export interface Plan {
   slug: PlanSlug;
   description: string | null;
   price_monthly: number;
+  price_usd_cents: number | null;
+  price_eur_cents: number | null;
   payment_link: string | null;
   pagbank_plan_id: string | null;
   features: string[];
@@ -122,6 +124,9 @@ export interface Subscription {
   pagbank_subscription_id: string | null;
   pagbank_reference_id: string | null;
   pagbank_last_charge_id: string | null;
+  stripe_session_id: string | null;
+  stripe_payment_intent_id: string | null;
+  currency: string;
   status: SubscriptionStatus;
   current_period_start: string | null;
   current_period_end: string | null;

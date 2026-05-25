@@ -136,7 +136,7 @@
       "f6": "One-time payment — no monthly fee"
     },
     "ctaLabel": "Get my access now",
-    "secure": "Secure payment via PagBank",
+    "secure": "Secure payment via Stripe",
     "methods": {
       "card": "Card",
       "pix": "Pix",
@@ -162,11 +162,11 @@
       },
       "q3": {
         "q": "Can I pay in installments?",
-        "a": "Yes — credit card, up to 18x with installment fees on the buyer. We also accept Pix, bank slip, Google Pay, Apple Pay and PagBank balance."
+        "a": "Yes — credit card, up to 18x with installment fees on the buyer. We also accept Pix and bank slip."
       },
       "q4": {
         "q": "Is the payment secure?",
-        "a": "Yes. All processing is handled by PagBank (UOL group), with end-to-end encryption. No card data passes through Zelo BJJ servers."
+        "a": "Yes. All processing is handled by Stripe, the world leader in online payments, with end-to-end encryption. No card data passes through Zelo BJJ servers."
       },
       "q5": {
         "q": "Do I need previous Jiu-Jitsu experience?",

@@ -1,0 +1,73 @@
+"use client";
+
+import { useMemo } from "react";
+import {
+  type SupportedCurrency,
+  getPriceInfo,
+} from "@/lib/stripe/currency";
+
+function readCurrencyCookie(): SupportedCurrency {
+  if (typeof document === "undefined") return "brl";
+  const match = document.cookie.match(/(?:^|;\s*)currency=(\w+)/);
+  const val = match?.[1]?.toLowerCase();
+  if (val === "usd" || val === "eur") return val;
+  return "brl";
+}
+
+export function useCurrency(): SupportedCurrency {
+  return useMemo(() => readCurrencyCookie(), []);
+}
+
+interface PricingDisplayProps {
+  showInstallments?: boolean;
+}
+
+export function PricingDisplay({ showInstallments = true }: PricingDisplayProps) {
+  const currency = useCurrency();
+  const price = getPriceInfo(currency);
+
+  return (
+    <>
+      <div className="flex items-baseline justify-center gap-1">
+        <span className="text-xl text-gray-text">{price.symbol}</span>
+        <span className="text-6xl font-extrabold text-gold md:text-7xl">
+          {price.whole}
+        </span>
+        <span className="text-2xl font-bold text-gold">
+          {price.separator}{price.fraction}
+        </span>
+      </div>
+      {showInstallments && (
+        <p className="mt-2 text-sm text-gray-text">
+          {currency === "brl" ? (
+            <>
+              à vista · em até <strong className="text-white">18x</strong> no
+              cartão
+            </>
+          ) : (
+            <>one-time payment</>
+          )}
+        </p>
+      )}
+    </>
+  );
+}
+
+export function PricingCtaLabel() {
+  const currency = useCurrency();
+  const price = getPriceInfo(currency);
+
+  const labels: Record<SupportedCurrency, string> = {
+    brl: `Garantir meu acesso · ${price.formatted}`,
+    usd: `Get my access · ${price.formatted}`,
+    eur: `Get my access · ${price.formatted}`,
+  };
+
+  return labels[currency];
+}
+
+export function PricingSecureBadge() {
+  const currency = useCurrency();
+  if (currency === "brl") return <>Pagamento seguro via Stripe</>;
+  return <>Secure payment via Stripe</>;
+}

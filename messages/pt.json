@@ -136,7 +136,7 @@
       "f6": "Pagamento único — sem mensalidade"
     },
     "ctaLabel": "Garantir meu acesso agora",
-    "secure": "Pagamento seguro via PagBank",
+    "secure": "Pagamento seguro via Stripe",
     "methods": {
       "card": "Cartão",
       "pix": "Pix",
@@ -162,11 +162,11 @@
       },
       "q3": {
         "q": "Posso parcelar?",
-        "a": "Sim — no cartão de crédito, em até 18x com taxa de parcelamento por conta do comprador. Também aceitamos Pix, boleto, Google Pay, Apple Pay e saldo PagBank."
+        "a": "Sim — no cartão de crédito, em até 18x com taxa de parcelamento por conta do comprador. Também aceitamos Pix e boleto bancário."
       },
       "q4": {
         "q": "O pagamento é seguro?",
-        "a": "Sim. Todo o processamento é feito pelo PagBank (grupo UOL), com criptografia ponta-a-ponta. Nenhum dado de cartão passa pelos servidores da Zelo BJJ."
+        "a": "Sim. Todo o processamento é feito pela Stripe, líder mundial em pagamentos online, com criptografia ponta-a-ponta. Nenhum dado de cartão passa pelos servidores da Zelo BJJ."
       },
       "q5": {
         "q": "Preciso ter experiência prévia em Jiu-Jitsu?",

@@ -7,12 +7,13 @@ import { ArrowRight, Loader2 } from "lucide-react";
 type Props = {
   planSlug: "curso_digital";
   planName: string;
+  currency?: string;
   featured?: boolean;
   size?: "md" | "lg";
   label?: string;
 };
 
-export function SubscribeButton({ planSlug, planName, featured, size = "md", label }: Props) {
+export function SubscribeButton({ planSlug, planName, currency, featured, size = "md", label }: Props) {
   const t = useTranslations("subscribe");
   const tCommon = useTranslations("common");
   const [loading, setLoading] = useState(false);
@@ -25,7 +26,7 @@ export function SubscribeButton({ planSlug, planName, featured, size = "md", lab
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planSlug }),
+        body: JSON.stringify({ planSlug, currency }),
       });
 
       if (res.status === 401) {

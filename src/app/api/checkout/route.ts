@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { getStripe } from "@/lib/stripe/client";
 import { buildReferenceId } from "@/lib/pagbank";
-import { createPagbankCheckout } from "@/lib/pagbank/api";
+import {
+  type SupportedCurrency,
+  getAmountCents,
+} from "@/lib/stripe/currency";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://zelobjj.com.br";
+
+const VALID_CURRENCIES = new Set<SupportedCurrency>(["brl", "usd", "eur"]);
 
 export async function POST(request: Request) {
   try {
@@ -16,10 +22,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
     }
 
-    const { planSlug } = (await request.json()) as { planSlug?: string };
+    const body = (await request.json()) as {
+      planSlug?: string;
+      currency?: string;
+    };
+    const planSlug = body.planSlug;
     if (!planSlug) {
       return NextResponse.json({ error: "Plano inválido" }, { status: 400 });
     }
+
+    const currency = (
+      VALID_CURRENCIES.has(body.currency as SupportedCurrency)
+        ? body.currency!
+        : "brl"
+    ).toLowerCase() as SupportedCurrency;
 
     const { data: plan } = await supabase
       .from("plans")
@@ -43,9 +59,6 @@ export async function POST(request: Request) {
 
     const reference = buildReferenceId(user.id, plan.slug);
 
-    // Se o usuario ja tem subscription ativa (vitalicio), so atualiza o reference_id
-    // para tracking — NAO sobrescreve status='paid' por 'pending'. Isso evita downgrade
-    // se o usuario re-clicar em "Garantir acesso" depois de ja ter pago.
     const { data: existing } = await supabase
       .from("subscriptions")
       .select("status")
@@ -54,70 +67,64 @@ export async function POST(request: Request) {
       .maybeSingle();
 
     const ACTIVE_STATUSES = new Set(["paid", "active", "trial"]);
-    const isAlreadyActive = existing?.status
-      ? ACTIVE_STATUSES.has(existing.status)
-      : false;
-
-    if (isAlreadyActive) {
-      const { error: updError } = await supabase
-        .from("subscriptions")
-        .update({ pagbank_reference_id: reference })
-        .eq("user_id", user.id)
-        .eq("plan_id", plan.id);
-      if (updError) {
-        console.error("[checkout] erro ao atualizar reference_id:", updError);
-      }
-    } else {
-      // Cria/atualiza subscription como pending antes de mandar o usuario para o PagBank.
-      // Isso permite que /obrigado e /api/checkout/status encontrem o registro mesmo
-      // antes do primeiro webhook chegar, e elimina o "race condition" onde o aluno
-      // volta ao dashboard antes do PagBank notificar e ve "sem plano".
-      const { error: upsertError } = await supabase.from("subscriptions").upsert(
-        {
-          user_id: user.id,
-          plan_id: plan.id,
-          status: "pending",
-          pagbank_reference_id: reference,
-        },
-        { onConflict: "user_id,plan_id" }
+    if (existing?.status && ACTIVE_STATUSES.has(existing.status)) {
+      return NextResponse.json(
+        { error: "Você já tem acesso ativo a este plano." },
+        { status: 409 }
       );
-
-      if (upsertError) {
-        // Nao bloqueia o checkout — webhook ainda consegue criar a subscription depois.
-        console.error("[checkout] erro ao gravar subscription pending:", upsertError);
-      }
     }
 
-    // V4 hosted checkout: cria order com reference_id e notification_urls.
-    // Substitui o antigo link estatico pag.ae, que so disparava NPI legacy e gerava
-    // vendas orfas (webhook V4 nao chegava). Doc: api.pagseguro.com/checkouts.
-    const unitAmount = Math.round(Number(plan.price_monthly) * 100);
+    const amountCents = getAmountCents(currency);
     const buyerEmail = profile?.email ?? user.email;
 
-    const checkout = await createPagbankCheckout({
-      referenceId: reference,
-      items: [
+    const session = await getStripe().checkout.sessions.create({
+      mode: "payment",
+      currency,
+      line_items: [
         {
-          name: plan.name,
+          price_data: {
+            currency,
+            product_data: { name: plan.name },
+            unit_amount: amountCents,
+          },
           quantity: 1,
-          unit_amount: unitAmount,
         },
       ],
-      customer: buyerEmail
-        ? {
-            name: profile?.full_name?.trim() || buyerEmail.split("@")[0],
-            email: buyerEmail,
-          }
-        : undefined,
-      notificationUrl: `${APP_URL}/api/webhooks/pagbank`,
-      paymentNotificationUrl: `${APP_URL}/api/webhooks/pagbank`,
-      redirectUrl: `${APP_URL}/obrigado`,
+      customer_email: buyerEmail || undefined,
+      metadata: {
+        userId: user.id,
+        planSlug: plan.slug,
+        referenceId: reference,
+      },
+      success_url: `${APP_URL}/obrigado?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${APP_URL}/#oferta`,
+      payment_method_types:
+        currency === "brl"
+          ? ["card", "boleto", "pix"]
+          : ["card"],
     });
 
-    return NextResponse.json({ url: checkout.payUrl });
+    const { error: upsertError } = await supabase.from("subscriptions").upsert(
+      {
+        user_id: user.id,
+        plan_id: plan.id,
+        status: "pending",
+        pagbank_reference_id: reference,
+        stripe_session_id: session.id,
+        currency: currency.toUpperCase(),
+      },
+      { onConflict: "user_id,plan_id" }
+    );
+
+    if (upsertError) {
+      console.error("[checkout] erro ao gravar subscription pending:", upsertError);
+    }
+
+    return NextResponse.json({ url: session.url });
   } catch (error) {
     console.error("Checkout error:", error);
-    const message = error instanceof Error ? error.message : "Erro ao gerar link de pagamento";
+    const message =
+      error instanceof Error ? error.message : "Erro ao gerar link de pagamento";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

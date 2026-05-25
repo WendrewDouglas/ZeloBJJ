@@ -2,29 +2,32 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { parseReferenceId } from "@/lib/pagbank";
 
-/**
- * Retorna o status atual da subscription para a tela /obrigado fazer polling.
- *
- * Aceita dois identificadores na query (qualquer um basta):
- *  - ?ref=USER_<uuid>__PLAN_<slug>  (nosso reference_id, gerado em /api/checkout)
- *  - ?transaction_id=...           (codigo da transacao do PagBank, vem no redirect
- *                                    quando a URL de redirecionamento esta com
- *                                    "Redirecionamento com o codigo da transacao"
- *                                    ATIVADO no painel)
- *
- * Sem auth: o identificador atua como token de baixa-permissao. Resposta
- * intencionalmente minima ({ status }).
- */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const ref = searchParams.get("ref");
+  const sessionId = searchParams.get("session_id");
   const transactionId = searchParams.get("transaction_id");
 
-  if (!ref && !transactionId) {
+  if (!ref && !sessionId && !transactionId) {
     return NextResponse.json({ error: "missing_identifier" }, { status: 400 });
   }
 
   const supabase = createAdminClient();
+  const NO_CACHE = { "Cache-Control": "no-store, max-age=0" };
+
+  if (sessionId) {
+    const { data, error } = await supabase
+      .from("subscriptions")
+      .select("status")
+      .eq("stripe_session_id", sessionId)
+      .maybeSingle();
+
+    if (error) {
+      console.error("[checkout/status] erro por session_id:", error);
+      return NextResponse.json({ error: "lookup_failed" }, { status: 500 });
+    }
+    return NextResponse.json({ status: data?.status ?? null }, { headers: NO_CACHE });
+  }
 
   if (ref) {
     const parsed = parseReferenceId(ref);
@@ -38,17 +41,12 @@ export async function GET(request: Request) {
       .maybeSingle();
 
     if (error) {
-      console.error("[checkout/status] erro lendo subscription por ref:", error);
+      console.error("[checkout/status] erro por ref:", error);
       return NextResponse.json({ error: "lookup_failed" }, { status: 500 });
     }
-    return NextResponse.json(
-      { status: data?.status ?? null },
-      { headers: { "Cache-Control": "no-store, max-age=0" } }
-    );
+    return NextResponse.json({ status: data?.status ?? null }, { headers: NO_CACHE });
   }
 
-  // transactionId path: o id pode bater com pagbank_subscription_id
-  // ou com pagbank_last_charge_id (depende de qual evento o PagBank usou).
   const { data, error } = await supabase
     .from("subscriptions")
     .select("status")
@@ -60,12 +58,9 @@ export async function GET(request: Request) {
     .maybeSingle();
 
   if (error) {
-    console.error("[checkout/status] erro lendo subscription por transaction_id:", error);
+    console.error("[checkout/status] erro por transaction_id:", error);
     return NextResponse.json({ error: "lookup_failed" }, { status: 500 });
   }
 
-  return NextResponse.json(
-    { status: data?.status ?? null },
-    { headers: { "Cache-Control": "no-store, max-age=0" } }
-  );
+  return NextResponse.json({ status: data?.status ?? null }, { headers: NO_CACHE });
 }

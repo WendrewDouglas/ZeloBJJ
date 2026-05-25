@@ -18,6 +18,9 @@ import {
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { SubscribeButton } from "@/components/public/subscribe-button";
+import { PricingDisplay, PricingSecureBadge } from "@/components/public/pricing-display";
+import { OfferSubscribeButton } from "@/components/public/offer-subscribe-button";
+import { HeroCta } from "@/components/public/hero-cta";
 import { SiteHeader } from "@/components/public/site-header";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -119,13 +122,7 @@ export default async function Home({
           </p>
 
           <div className="mx-auto flex max-w-md flex-col items-stretch gap-3">
-            <a
-              href="#oferta"
-              className="group relative inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-8 py-4 text-base font-bold text-dark shadow-xl shadow-gold/20 transition-all hover:bg-gold-light md:text-lg"
-            >
-              {t("hero.ctaPrimary")}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            <HeroCta />
             <Link
               href="/login"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-8 py-3 text-sm font-medium text-gray-text transition-colors hover:border-gold hover:text-gold"
@@ -326,24 +323,7 @@ export default async function Home({
                 {t("offer.kicker", { count: moduleCount })}
               </p>
               <h3 className="mb-6 text-xl font-bold md:text-2xl">{offerName}</h3>
-              <div className="flex items-baseline justify-center gap-1">
-                <span className="text-xl text-gray-text">
-                  {t("offer.currency")}
-                </span>
-                <span className="text-6xl font-extrabold text-gold md:text-7xl">
-                  {t("offer.price")}
-                </span>
-                <span className="text-2xl font-bold text-gold">
-                  ,{t("offer.cents")}
-                </span>
-              </div>
-              <p className="mt-2 text-sm text-gray-text">
-                {t.rich("offer.installments", {
-                  strong: (chunks) => (
-                    <strong className="text-white">{chunks}</strong>
-                  ),
-                })}
-              </p>
+              <PricingDisplay />
             </div>
 
             <ul className="mb-8 grid gap-3 sm:grid-cols-2">
@@ -364,17 +344,11 @@ export default async function Home({
 
             <div className="mx-auto max-w-md space-y-3">
               <div className="pulse-ring rounded-full">
-                <SubscribeButton
-                  planSlug="curso_digital"
-                  planName={offerName}
-                  featured
-                  size="lg"
-                  label={t("offer.ctaLabel")}
-                />
+                <OfferSubscribeButton planName={offerName} />
               </div>
               <div className="flex items-center justify-center gap-2 text-xs text-gray-text">
                 <Shield className="h-3.5 w-3.5 text-gold" />
-                {t("offer.secure")}
+                <PricingSecureBadge />
               </div>
               <div className="flex flex-wrap items-center justify-center gap-1.5">
                 {paymentMethods.map((m) => (
