@@ -98,10 +98,6 @@ export async function POST(request: Request) {
       },
       success_url: `${APP_URL}/obrigado?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${APP_URL}/#oferta`,
-      payment_method_types:
-        currency === "brl"
-          ? ["card", "boleto", "pix"]
-          : ["card"],
     });
 
     const { error: upsertError } = await supabase.from("subscriptions").upsert(
