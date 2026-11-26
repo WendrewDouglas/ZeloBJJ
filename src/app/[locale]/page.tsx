@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
@@ -35,6 +36,31 @@ import { OfferSubscribeButton } from "@/components/public/offer-subscribe-button
 import { HeroCta } from "@/components/public/hero-cta";
 import { SiteHeader } from "@/components/public/site-header";
 import { createPublicClient } from "@/lib/supabase/public";
+import { CAMPAIGN, getPriceInfo, isCampaignActive } from "@/lib/stripe/currency";
+
+/** Texto do preview de link (WhatsApp/redes) durante a campanha — só pt, que usa BRL. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (locale !== "pt" || !isCampaignActive("brl")) return {};
+  const price = getPriceInfo("brl");
+  const title = `${CAMPAIGN.name} Zelo BJJ: de ${price.originalFormatted} por ${price.formatted}`;
+  const description = `Curso completo de Jiu-Jitsu Brasileiro com acesso vitalício. -${price.discountPercent}% só até 30/11.`;
+  return {
+    openGraph: {
+      title,
+      description,
+      url: "https://zelobjj.com.br",
+      siteName: "Zelo BJJ",
+      type: "website",
+      locale: "pt_BR",
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

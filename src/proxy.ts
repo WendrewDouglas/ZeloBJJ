@@ -33,7 +33,9 @@ export const config = {
      * - favicon.ico
      * - public files (svg, png, jpg, etc.)
      * - API routes (handled by their own auth)
+     * - opengraph-image / twitter-image (crawlers de redes sociais precisam
+     *   buscar sem login nem redirect de locale)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|.*(?:opengraph|twitter)-image|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

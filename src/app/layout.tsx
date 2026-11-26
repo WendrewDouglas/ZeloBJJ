@@ -8,6 +8,9 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  // URLs absolutas de og:image apontam para o domínio público (não para *.vercel.app protegido)
+  metadataBase: new URL("https://zelobjj.com.br"),
+  twitter: { card: "summary_large_image" },
   title: "Zelo BJJ - Jiu-Jitsu Brasileiro | Cursos Online e Presencial",
   description:
     "Aprenda Jiu-Jitsu Brasileiro com os melhores instrutores. Cursos online completos, do iniciante ao avançado. Fundamentos, técnicas e muito mais.",
