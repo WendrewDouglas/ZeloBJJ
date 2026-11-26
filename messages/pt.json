@@ -47,7 +47,7 @@
     "titleHighlight": "Jiu-Jitsu Brasileiro",
     "title2": "do zero ao avançado",
     "subtitle": "{count} módulos estruturados, vídeo-aulas em HD e material de apoio. Pague uma única vez e estude no seu ritmo, quando e onde quiser.",
-    "ctaPrimary": "Garantir meu acesso · R$ 69,90",
+    "ctaPrimary": "Garantir meu acesso",
     "ctaSecondary": "Já sou aluno · Entrar",
     "trust": {
       "secure": "Pagamento seguro",
@@ -117,15 +117,13 @@
   },
   "offer": {
     "eyebrow": "Oferta de Lançamento",
+    "campaignEyebrow": "Black November · até 30/11",
     "title1": "Invista uma vez.",
     "titleHighlight": "Acesse para sempre.",
     "subtitle": "Pagamento único, sem mensalidade. Todo o curso liberado na hora.",
     "ribbon": "Acesso Vitalício",
     "kicker": "Completo Digital · {count} módulos",
     "name": "Curso Brazilian Jiu-Jitsu — Completo Digital",
-    "price": "69",
-    "cents": "90",
-    "currency": "R$",
     "installments": "à vista · em até <strong>18x</strong> no cartão",
     "features": {
       "f1": "Acesso imediato aos {count} módulos completos",
@@ -182,7 +180,7 @@
     "title1": "Pronto para",
     "titleHighlight": "começar",
     "subtitle": "Clique abaixo para garantir seu acesso ou fale com a gente no WhatsApp.",
-    "buy": "Comprar agora · R$ 69,90",
+    "buy": "Comprar agora",
     "whatsapp": "Tirar dúvida no WhatsApp"
   },
   "footer": {

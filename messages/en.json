@@ -47,7 +47,7 @@
     "titleHighlight": "Brazilian Jiu-Jitsu",
     "title2": "from beginner to advanced",
     "subtitle": "{count} structured modules, HD video lessons and study materials. Pay once and learn at your own pace, anytime, anywhere.",
-    "ctaPrimary": "Get my access · R$ 69.90",
+    "ctaPrimary": "Get my access",
     "ctaSecondary": "I'm already a student · Sign in",
     "trust": {
       "secure": "Secure payment",
@@ -117,15 +117,13 @@
   },
   "offer": {
     "eyebrow": "Launch Offer",
+    "campaignEyebrow": "Black November · until Nov 30",
     "title1": "Invest once.",
     "titleHighlight": "Access forever.",
     "subtitle": "One-time payment, no monthly fees. The full course unlocked instantly.",
     "ribbon": "Lifetime Access",
     "kicker": "Complete Digital · {count} modules",
     "name": "Brazilian Jiu-Jitsu Course — Complete Digital",
-    "price": "69",
-    "cents": "90",
-    "currency": "R$",
     "installments": "lump sum · or up to <strong>18x</strong> on credit card",
     "features": {
       "f1": "Instant access to all {count} complete modules",
@@ -182,7 +180,7 @@
     "title1": "Ready to",
     "titleHighlight": "begin",
     "subtitle": "Click below to secure your access or talk to us on WhatsApp.",
-    "buy": "Buy now · R$ 69.90",
+    "buy": "Buy now",
     "whatsapp": "Ask on WhatsApp"
   },
   "footer": {

@@ -18,7 +18,12 @@ import {
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { SubscribeButton } from "@/components/public/subscribe-button";
-import { PricingDisplay, PricingSecureBadge } from "@/components/public/pricing-display";
+import {
+  OfferEyebrow,
+  PriceCtaLabel,
+  PricingDisplay,
+  PricingSecureBadge,
+} from "@/components/public/pricing-display";
 import { OfferSubscribeButton } from "@/components/public/offer-subscribe-button";
 import { HeroCta } from "@/components/public/hero-cta";
 import { SiteHeader } from "@/components/public/site-header";
@@ -302,7 +307,10 @@ export default async function Home({
         <div className="mx-auto max-w-3xl">
           <div className="mb-10 text-center">
             <span className="mb-3 inline-block rounded-full border border-gold/30 bg-gold/5 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-gold">
-              {t("offer.eyebrow")}
+              <OfferEyebrow
+                regular={t("offer.eyebrow")}
+                campaign={t("offer.campaignEyebrow")}
+              />
             </span>
             <h2 className="mb-4 text-3xl font-bold md:text-4xl lg:text-5xl">
               {t("offer.title1")}{" "}
@@ -423,7 +431,7 @@ export default async function Home({
               href="#oferta"
               className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-bold text-dark shadow-lg transition-colors hover:bg-gold-light"
             >
-              {t("cta.buy")}
+              <PriceCtaLabel prefix={t("cta.buy")} />
               <ArrowRight className="h-4 w-4" />
             </a>
             <a

@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import {
   type SupportedCurrency,
   getPriceInfo,
+  isCampaignActive,
 } from "@/lib/stripe/currency";
 
 function readCurrencyCookie(): SupportedCurrency {
@@ -28,6 +29,16 @@ export function PricingDisplay({ showInstallments = true }: PricingDisplayProps)
 
   return (
     <>
+      {price.originalFormatted && (
+        <div className="mb-1 flex items-center justify-center gap-2">
+          <span className="text-lg text-gray-text line-through decoration-red-500/80">
+            {price.originalFormatted}
+          </span>
+          <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">
+            -{price.discountPercent}%
+          </span>
+        </div>
+      )}
       <div className="flex items-baseline justify-center gap-1">
         <span className="text-xl text-gray-text">{price.symbol}</span>
         <span className="text-6xl font-extrabold text-gold md:text-7xl">
@@ -64,6 +75,18 @@ export function PricingCtaLabel() {
   };
 
   return labels[currency];
+}
+
+/** Selo da seção de oferta: nome da campanha enquanto ativa para a moeda do visitante. */
+export function OfferEyebrow({ regular, campaign }: { regular: string; campaign: string }) {
+  const currency = useCurrency();
+  return <>{isCampaignActive(currency) ? campaign : regular}</>;
+}
+
+/** Rótulo de CTA com o preço vigente anexado: "Comprar agora · R$ 39,90". */
+export function PriceCtaLabel({ prefix }: { prefix: string }) {
+  const currency = useCurrency();
+  return <>{`${prefix} · ${getPriceInfo(currency).formatted}`}</>;
 }
 
 export function PricingSecureBadge() {
