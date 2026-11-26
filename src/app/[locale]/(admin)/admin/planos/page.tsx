@@ -6,6 +6,12 @@ import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CreditCard } from "lucide-react";
+import { CAMPAIGN, getPriceInfo } from "@/lib/stripe/currency";
+import type { Plan } from "@/types/database";
+
+function formatBrl(value: number) {
+  return `R$ ${value.toFixed(2).replace(".", ",")}`;
+}
 
 export default async function PlanosAdminPage() {
   await requireAdmin();
@@ -13,10 +19,16 @@ export default async function PlanosAdminPage() {
   const tCommon = await getTranslations("common");
   const supabase = await createClient();
 
-  const { data: plans } = await supabase
+  const { data } = await supabase
     .from("plans")
     .select("*")
-    .order("price", { ascending: true });
+    .order("sort_order", { ascending: true });
+  const plans = (data ?? []) as Plan[];
+
+  // Valor efetivamente cobrado no checkout (lib/stripe/currency.ts), incluindo campanha ativa.
+  const brl = getPriceInfo("brl");
+  const usd = getPriceInfo("usd");
+  const eur = getPriceInfo("eur");
 
   return (
     <div>
@@ -48,10 +60,10 @@ export default async function PlanosAdminPage() {
               </tr>
             </thead>
             <tbody>
-              {plans && plans.length > 0 ? (
+              {plans.length > 0 ? (
                 plans.map((plan) => {
                   const features = Array.isArray(plan.features) ? plan.features : [];
-                  const isActive = plan.active !== false;
+                  const isActive = plan.is_active !== false;
 
                   return (
                     <tr
@@ -69,9 +81,32 @@ export default async function PlanosAdminPage() {
                         </code>
                       </td>
                       <td className="px-6 py-4 text-white text-sm">
-                        {typeof plan.price === "number"
-                          ? `R$ ${plan.price.toFixed(2)}`
-                          : "—"}
+                        {isActive ? (
+                          <div className="space-y-0.5">
+                            <div className="flex items-center gap-2">
+                              <span className="font-semibold">{brl.formatted}</span>
+                              {brl.originalFormatted && (
+                                <>
+                                  <span className="text-xs text-gray-text line-through">
+                                    {brl.originalFormatted}
+                                  </span>
+                                  <Badge className="bg-red-500/10 text-red-400 border-red-500/20">
+                                    {CAMPAIGN.name} -{brl.discountPercent}%
+                                  </Badge>
+                                </>
+                              )}
+                            </div>
+                            <div className="text-xs text-gray-text">
+                              {usd.formatted} · {eur.formatted}
+                            </div>
+                          </div>
+                        ) : plan.price_monthly != null ? (
+                          <span className="text-gray-text">
+                            {formatBrl(Number(plan.price_monthly))}
+                          </span>
+                        ) : (
+                          "—"
+                        )}
                       </td>
                       <td className="px-6 py-4">
                         {isActive ? (
