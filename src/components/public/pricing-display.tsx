@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 import {
   type SupportedCurrency,
   getPriceInfo,
@@ -26,6 +27,7 @@ interface PricingDisplayProps {
 export function PricingDisplay({ showInstallments = true }: PricingDisplayProps) {
   const currency = useCurrency();
   const price = getPriceInfo(currency);
+  const t = useTranslations("offer");
 
   return (
     <>
@@ -50,14 +52,11 @@ export function PricingDisplay({ showInstallments = true }: PricingDisplayProps)
       </div>
       {showInstallments && (
         <p className="mt-2 text-sm text-gray-text">
-          {currency === "brl" ? (
-            <>
-              à vista · em até <strong className="text-white">18x</strong> no
-              cartão
-            </>
-          ) : (
-            <>one-time payment</>
-          )}
+          {currency === "brl"
+            ? t.rich("installments", {
+                strong: (chunks) => <strong className="text-white">{chunks}</strong>,
+              })
+            : t("oneTime")}
         </p>
       )}
     </>
@@ -85,7 +84,6 @@ export function OfferEyebrow({ regular, campaign }: { regular: string; campaign:
 
 
 export function PricingSecureBadge() {
-  const currency = useCurrency();
-  if (currency === "brl") return <>Pagamento seguro via Stripe</>;
-  return <>Secure payment via Stripe</>;
+  const t = useTranslations("offer");
+  return <>{t("secure")}</>;
 }

@@ -125,6 +125,7 @@
     "kicker": "Complete Digital · {count} modules",
     "name": "Brazilian Jiu-Jitsu Course — Complete Digital",
     "installments": "lump sum · or up to <strong>18x</strong> on credit card",
+    "oneTime": "one-time payment",
     "features": {
       "f1": "Instant access to all {count} complete modules",
       "f2": "HD videos with detailed techniques",

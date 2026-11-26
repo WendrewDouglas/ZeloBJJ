@@ -125,6 +125,7 @@
     "kicker": "디지털 풀패키지 · {count}개 모듈",
     "name": "브라질리언 주짓수 강의 — 디지털 풀패키지",
     "installments": "일시불 · 신용카드 <strong>최대 18개월</strong> 할부",
+    "oneTime": "일시불 결제",
     "features": {
       "f1": "{count}개 전체 모듈 즉시 이용",
       "f2": "상세한 기술이 담긴 HD 영상",

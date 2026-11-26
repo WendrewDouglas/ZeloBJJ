@@ -1,12 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
-import { useCurrency } from "@/components/public/pricing-display";
 import { CtaPrice } from "@/components/public/campaign";
 
 export function HeroCta() {
-  const currency = useCurrency();
-  const prefix = currency === "brl" ? "Garantir meu acesso" : "Get my access";
+  const prefix = useTranslations("hero")("ctaPrimary");
 
   return (
     <a

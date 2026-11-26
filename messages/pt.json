@@ -125,6 +125,7 @@
     "kicker": "Completo Digital · {count} módulos",
     "name": "Curso Brazilian Jiu-Jitsu — Completo Digital",
     "installments": "à vista · em até <strong>18x</strong> no cartão",
+    "oneTime": "pagamento único",
     "features": {
       "f1": "Acesso imediato aos {count} módulos completos",
       "f2": "Vídeos em HD com técnicas detalhadas",

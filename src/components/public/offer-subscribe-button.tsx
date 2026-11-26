@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { SubscribeButton } from "@/components/public/subscribe-button";
 import { useCurrency } from "@/components/public/pricing-display";
 import { CtaPrice } from "@/components/public/campaign";
@@ -10,7 +11,7 @@ interface Props {
 
 export function OfferSubscribeButton({ planName }: Props) {
   const currency = useCurrency();
-  const prefix = currency === "brl" ? "Garantir meu acesso" : "Get my access";
+  const prefix = useTranslations("hero")("ctaPrimary");
 
   return (
     <SubscribeButton
