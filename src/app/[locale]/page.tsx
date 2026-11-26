@@ -20,10 +20,17 @@ import { routing, type Locale } from "@/i18n/routing";
 import { SubscribeButton } from "@/components/public/subscribe-button";
 import {
   OfferEyebrow,
-  PriceCtaLabel,
   PricingDisplay,
   PricingSecureBadge,
 } from "@/components/public/pricing-display";
+import {
+  CampaignTopBanner,
+  CampaignTopSpacer,
+  CtaPrice,
+  HeroBadgeText,
+  HeroPriceAnchor,
+  MobileStickyCta,
+} from "@/components/public/campaign";
 import { OfferSubscribeButton } from "@/components/public/offer-subscribe-button";
 import { HeroCta } from "@/components/public/hero-cta";
 import { SiteHeader } from "@/components/public/site-header";
@@ -95,16 +102,18 @@ export default async function Home({
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
+      <CampaignTopBanner />
       <SiteHeader />
 
       {/* Hero */}
       <section className="hero-gradient relative flex min-h-[92vh] items-center justify-center overflow-hidden px-4 pt-28 pb-20 md:px-6">
         <div className="grid-fade absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-5xl text-center">
+          <CampaignTopSpacer />
           <div className="mb-6 flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" />
-              {t("hero.badge")}
+              <HeroBadgeText regular={t("hero.badge")} />
             </span>
           </div>
 
@@ -127,6 +136,7 @@ export default async function Home({
           </p>
 
           <div className="mx-auto flex max-w-md flex-col items-stretch gap-3">
+            <HeroPriceAnchor />
             <HeroCta />
             <Link
               href="/login"
@@ -431,7 +441,9 @@ export default async function Home({
               href="#oferta"
               className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-bold text-dark shadow-lg transition-colors hover:bg-gold-light"
             >
-              <PriceCtaLabel prefix={t("cta.buy")} />
+              <span>
+                {t("cta.buy")} · <CtaPrice />
+              </span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
@@ -490,12 +502,14 @@ export default async function Home({
         </div>
       </footer>
 
-      {/* WhatsApp Float */}
+      <MobileStickyCta />
+
+      {/* WhatsApp Float (sobe no mobile enquanto a barra fixa da campanha está visível) */}
       <a
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 shadow-lg ring-4 ring-green-500/20 transition-transform hover:scale-110"
+        className={`fixed bottom-6 right-6 z-40 flex transition-[bottom] duration-300 [body[data-sticky-cta]_&]:bottom-24 md:[body[data-sticky-cta]_&]:bottom-6 h-14 w-14 items-center justify-center rounded-full bg-green-500 shadow-lg ring-4 ring-green-500/20 transition-transform hover:scale-110`}
         aria-label={t("whatsapp.ariaLabel")}
       >
         <svg

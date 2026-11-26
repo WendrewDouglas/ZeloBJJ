@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Loader2 } from "lucide-react";
 
@@ -10,7 +10,7 @@ type Props = {
   currency?: string;
   featured?: boolean;
   size?: "md" | "lg";
-  label?: string;
+  label?: ReactNode;
 };
 
 export function SubscribeButton({ planSlug, planName, currency, featured, size = "md", label }: Props) {

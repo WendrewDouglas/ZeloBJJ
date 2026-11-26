@@ -2,7 +2,7 @@
 
 import { SubscribeButton } from "@/components/public/subscribe-button";
 import { useCurrency } from "@/components/public/pricing-display";
-import { getPriceInfo } from "@/lib/stripe/currency";
+import { CtaPrice } from "@/components/public/campaign";
 
 interface Props {
   planName: string;
@@ -10,12 +10,7 @@ interface Props {
 
 export function OfferSubscribeButton({ planName }: Props) {
   const currency = useCurrency();
-  const price = getPriceInfo(currency);
-
-  const label =
-    currency === "brl"
-      ? `Garantir meu acesso · ${price.formatted}`
-      : `Get my access · ${price.formatted}`;
+  const prefix = currency === "brl" ? "Garantir meu acesso" : "Get my access";
 
   return (
     <SubscribeButton
@@ -24,7 +19,11 @@ export function OfferSubscribeButton({ planName }: Props) {
       currency={currency}
       featured
       size="lg"
-      label={label}
+      label={
+        <span>
+          {prefix} · <CtaPrice />
+        </span>
+      }
     />
   );
 }

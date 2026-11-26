@@ -529,5 +529,13 @@
     "failedTitle": "Payment not approved",
     "failedBody": "We couldn't confirm your payment. You can try again or talk to us on WhatsApp.",
     "whatsapp": "Talk on WhatsApp"
+  },
+  "campaign": {
+    "from": "Was",
+    "to": "now",
+    "endsIn": "Ends in",
+    "heroBadge": "{name} · -{percent}% · Lifetime Access",
+    "installments": "one-time payment or up to 18 installments · offer ends Nov 30",
+    "stickyCta": "Get it"
   }
 }

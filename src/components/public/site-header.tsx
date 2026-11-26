@@ -7,6 +7,7 @@ import { Menu, X, LogIn, LayoutDashboard } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useUser } from "@/hooks/use-user";
 import { LanguageSwitcher } from "./language-switcher";
+import { useCampaign } from "./campaign";
 
 const navItems = [
   { href: "#sobre", key: "about" as const },
@@ -20,6 +21,7 @@ export function SiteHeader() {
   const { user, loading } = useUser();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { active: campaignActive } = useCampaign();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -30,7 +32,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 ${campaignActive ? "top-10" : "top-0"} z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-white/10 bg-dark/80 backdrop-blur-xl"
           : "border-b border-transparent"

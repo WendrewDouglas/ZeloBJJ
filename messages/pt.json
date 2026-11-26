@@ -529,5 +529,13 @@
     "failedTitle": "Pagamento não aprovado",
     "failedBody": "Não conseguimos confirmar seu pagamento. Você pode tentar novamente ou falar com a gente no WhatsApp.",
     "whatsapp": "Falar no WhatsApp"
+  },
+  "campaign": {
+    "from": "De",
+    "to": "por",
+    "endsIn": "Termina em",
+    "heroBadge": "{name} · -{percent}% · Acesso Vitalício",
+    "installments": "à vista ou em até 18x no cartão · oferta válida até 30/11",
+    "stickyCta": "Garantir"
   }
 }

@@ -83,11 +83,6 @@ export function OfferEyebrow({ regular, campaign }: { regular: string; campaign:
   return <>{isCampaignActive(currency) ? campaign : regular}</>;
 }
 
-/** Rótulo de CTA com o preço vigente anexado: "Comprar agora · R$ 39,90". */
-export function PriceCtaLabel({ prefix }: { prefix: string }) {
-  const currency = useCurrency();
-  return <>{`${prefix} · ${getPriceInfo(currency).formatted}`}</>;
-}
 
 export function PricingSecureBadge() {
   const currency = useCurrency();

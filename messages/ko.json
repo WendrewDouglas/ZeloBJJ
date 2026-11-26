@@ -529,5 +529,13 @@
     "failedTitle": "결제가 승인되지 않았습니다",
     "failedBody": "결제를 확인할 수 없습니다. 다시 시도하시거나 WhatsApp으로 문의해 주세요.",
     "whatsapp": "WhatsApp으로 문의"
+  },
+  "campaign": {
+    "from": "정가",
+    "to": "→ 특가",
+    "endsIn": "종료까지",
+    "heroBadge": "{name} · -{percent}% · 평생 이용",
+    "installments": "일시불 또는 최대 18개월 할부 · 11/30까지",
+    "stickyCta": "지금 받기"
   }
 }
